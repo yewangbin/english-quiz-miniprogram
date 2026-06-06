@@ -1,0 +1,94 @@
+<!-- 首页 — 词库选择 + 模式选择 -->
+<view class="page-bg">
+  <!-- 浮动装饰（纯 CSS 动画版） -->
+  <view class="float-bg">
+    <view class="float-item" style="left:10%;animation-delay:0s;">🌟</view>
+    <view class="float-item" style="left:25%;animation-delay:2s;">🍎</view>
+    <view class="float-item" style="left:40%;animation-delay:4s;">📚</view>
+    <view class="float-item" style="left:55%;animation-delay:1s;">🐱</view>
+    <view class="float-item" style="left:70%;animation-delay:3s;">🌈</view>
+    <view class="float-item" style="left:85%;animation-delay:5s;">🎯</view>
+  </view>
+
+  <!-- 主卡片 -->
+  <view class="card">
+    <!-- 用户栏 -->
+    <view class="user-bar">
+      <text class="user-display">👤 {{username || '未登录'}}</text>
+      <button class="switch-user-btn" bindtap="onSwitchUser" size="mini">🔄 切换</button>
+    </view>
+
+    <!-- 标题 -->
+    <view class="menu-title">🌟 英语闯关</view>
+    <view class="menu-subtitle">沪教版 · 单词大冒险</view>
+
+    <!-- 金币栏 -->
+    <view class="coin-bar">
+      <view class="coin-display">🪙 {{coins}}</view>
+      <navigator url="/pages/shop/shop" class="shop-btn">🎁 商城</navigator>
+    </view>
+
+    <!-- 词库选择器（横向滚动） -->
+    <scroll-view class="bank-selector" scroll-x enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{bankList}}"
+        wx:key="id"
+        class="bank-btn {{bankActive === item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectBank"
+      >{{item.label}}</view>
+    </scroll-view>
+
+    <!-- 统计卡片 -->
+    <view class="menu-stats">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.totalGames}}</text>
+        <text class="stat-label">总场次</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.totalScore}}</text>
+        <text class="stat-label">总得分</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.avgScore}}</text>
+        <text class="stat-label">平均分</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.highScore}}</text>
+        <text class="stat-label">最高</text>
+      </view>
+    </view>
+
+    <!-- 模式选择 -->
+    <view class="mode-grid">
+      <view
+        wx:for="{{modeList}}"
+        wx:key="id"
+        class="mode-card {{item.color}}"
+        data-mode="{{item.id}}"
+        bindtap="onStartGame"
+      >
+        <text class="mode-icon">{{item.icon}}</text>
+        <text class="mode-name">{{item.name}}</text>
+        <text class="mode-desc">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="quick-links">
+      <navigator url="/pages/leaderboard/leaderboard" class="link-btn">📊 历史成绩</navigator>
+      <navigator url="/pages/error-words/error-words" class="link-btn">📖 错题本</navigator>
+    </view>
+  </view>
+</view>
+
+<!-- 登录弹窗 -->
+<view class="login-overlay {{showLogin ? '' : 'hide'}}">
+  <view class="login-box">
+    <view class="login-title">🌟 英语闯关</view>
+    <view class="login-sub">输入昵称开始游戏</view>
+    <input type="text" class="login-input" value="{{loginName}}" bindinput="onLoginInput" placeholder="请输入你的昵称..." maxlength="12" />
+    <button class="login-btn" bindtap="onDoLogin">🚀 开始</button>
+    <text class="login-error">{{loginError}}</text>
+  </view>
+</view>

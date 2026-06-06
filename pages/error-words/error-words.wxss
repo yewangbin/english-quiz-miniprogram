@@ -1,0 +1,60 @@
+/* 错题本样式 */
+.ew-container { padding: 12px; }
+
+.ew-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.ew-title { font-size: 20px; font-weight: bold; }
+.ew-count { font-size: 14px; color: #888; }
+
+.ew-filter {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.ew-filter-btn {
+  padding: 4px 12px;
+  border-radius: 15px;
+  background: #e0e0e0;
+  font-size: 12px;
+}
+.ew-filter-btn.active { background: #2e7d32; color: white; }
+
+.ew-empty {
+  text-align: center;
+  color: #aaa;
+  padding: 30px;
+  font-size: 14px;
+}
+
+.ew-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.ew-item:last-child { border-bottom: none; }
+.ew-cn { color: #666; margin-right: 8px; font-size: 14px; }
+.ew-en { font-weight: bold; color: #c62828; font-size: 16px; }
+
+.ew-right { display: flex; align-items: center; gap: 8px; }
+.ew-count-badge { font-size: 11px; color: #888; }
+
+.ew-master-btn {
+  padding: 3px 10px !important;
+  border-radius: 8px !important;
+  font-size: 11px !important;
+  border: 1px solid #2e7d32 !important;
+  background: white !important;
+  color: #2e7d32 !important;
+  line-height: 1.6 !important;
+}
+.ew-master-btn.mastered {
+  background: #e8f5e9 !important;
+  border-color: #66bb6a !important;
+}
+.ew-master-btn::after { border: none !important; }

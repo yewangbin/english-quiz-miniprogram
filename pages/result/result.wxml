@@ -1,0 +1,30 @@
+<!-- 结算页 -->
+<view class="result-container">
+  <view class="result-area">
+    <view class="trophy">🎉</view>
+    <view class="r-title">{{title}}</view>
+    <view class="r-detail">答对 {{score}} / {{total}} 题</view>
+    <view class="coin-earned">🪙 +{{earnedCoins}}</view>
+    <view class="r-stats">正确率 <text style="font-weight:bold">{{accuracy}}%</text></view>
+    <view class="r-msg">{{msg}}</view>
+
+    <view class="btn-group">
+      <button class="btn-primary" bindtap="onReplay">🔄 再来一次</button>
+      <button class="btn-secondary" bindtap="onHome">🏠 返回主页</button>
+    </view>
+  </view>
+
+  <!-- 错题本 -->
+  <view class="error-section" wx:if="{{errors.length > 0}}">
+    <view class="error-toggle" bindtap="toggleErrors">
+      {{showErrors ? '📕 收起错题本' : '📖 查看错题本'}}
+    </view>
+    <view class="error-book {{showErrors ? 'open' : ''}}">
+      <view class="error-title">📕 错题本</view>
+      <view wx:for="{{errors}}" wx:key="index" class="error-item">
+        <text class="error-cn">{{item.cn}}</text>
+        <text class="error-en">{{item.en}}</text>
+      </view>
+    </view>
+  </view>
+</view>

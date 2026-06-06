@@ -1,0 +1,59 @@
+<!-- 答题页 -->
+<view class="quiz-container">
+  <!-- 顶部信息栏 -->
+  <view class="quiz-header">
+    <view class="back-btn" bindtap="onBack">‹</view>
+    <view class="game-tag">{{modeTag}}</view>
+    <view class="score-box">🏆 {{score}}</view>
+  </view>
+
+  <view class="info-bar">
+    <text>{{progressText}}</text>
+    <text class="timer {{timerUrgent ? 'urgent' : ''}}" wx:if="{{showTimer}}">⏱ {{timeLeft}}</text>
+  </view>
+
+  <view class="progress-bar">
+    <view class="progress-bar-inner" style="width:{{progressPercent}}%"></view>
+  </view>
+
+  <!-- 题目区域 -->
+  <view class="question-area">
+    <view class="q-badge {{questionType}}">{{typeBadgeText}}</view>
+    <view class="q-word">{{questionWord}}</view>
+    <view class="hint-text">{{hintText}}</view>
+  </view>
+
+  <!-- 选择题选项 (choice / flash) -->
+  <view class="options" wx:if="{{showOptions}}">
+    <view
+      wx:for="{{options}}"
+      wx:key="index"
+      class="option-btn {{item.status}}"
+      data-value="{{item.value}}"
+      data-index="{{index}}"
+      bindtap="onOptionTap"
+    >{{item.value}}</view>
+  </view>
+
+  <!-- 拼写输入 (spell) -->
+  <view class="spell-area" wx:if="{{showSpell}}">
+    <view class="spell-input-wrapper">
+      <input type="text" class="spell-input {{spellStatus}}" value="{{spellValue}}" bindinput="onSpellInput" placeholder="输入英文单词..." disabled="{{spellDisabled}}" focus="{{spellFocus}}" />
+      <button class="spell-submit-btn" disabled="{{spellDisabled}}" bindtap="onSpellSubmit">✓ 提交</button>
+    </view>
+    <view class="spell-hint">💡 拼写不分大小写哦</view>
+  </view>
+
+  <!-- 听力输入 (listen) -->
+  <view class="listen-area" wx:if="{{showListen}}">
+    <view class="listen-speaker-btn {{speakerClass}}" bindtap="onSpeak">🔊</view>
+    <view class="spell-input-wrapper">
+      <input type="text" class="spell-input {{listenStatus}}" value="{{listenValue}}" bindinput="onListenInput" placeholder="输入你听到的单词..." disabled="{{listenDisabled}}" focus="{{listenFocus}}" />
+      <button class="spell-submit-btn" disabled="{{listenDisabled}}" bindtap="onListenSubmit">✓ 提交</button>
+    </view>
+    <view class="listen-hint">🔊 点击喇叭听发音</view>
+  </view>
+
+  <!-- 反馈 -->
+  <view class="feedback {{feedbackClass}}">{{feedbackText}}</view>
+</view>

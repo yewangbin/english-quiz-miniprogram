@@ -1,0 +1,61 @@
+<!-- 个人中心页 -->
+<view class="profile-container">
+  <!-- 用户信息卡片 -->
+  <view class="profile-card">
+    <view class="avatar">👤</view>
+    <view class="profile-name">{{username || '未登录'}}</view>
+    <view class="profile-coins">🪙 {{coins}} 金币</view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="card">
+    <view class="section-title">📊 学习统计</view>
+    <view class="stats-grid">
+      <view class="stat-box">
+        <view class="stat-value">{{stats.totalGames}}</view>
+        <view class="stat-desc">总场次</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-value">{{stats.totalCorrect}}</view>
+        <view class="stat-desc">答对题数</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-value">{{stats.accuracy}}%</view>
+        <view class="stat-desc">正确率</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-value">{{stats.highScore}}</view>
+        <view class="stat-desc">最高分</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 装备信息 -->
+  <view class="card" wx:if="{{equipped.theme || equipped.pet}}">
+    <view class="section-title">🎒 当前装备</view>
+    <view wx:if="{{equipped.theme}}" class="equip-item">
+      <text>🎨 主题：{{equipped.themeName}}</text>
+    </view>
+    <view wx:if="{{equipped.pet}}" class="equip-item">
+      <text>🐾 宠物：{{equipped.petName}}</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="card">
+    <view class="section-title">🔗 快捷入口</view>
+    <navigator url="/pages/shop/shop" class="quick-item">🎁 魔法商城</navigator>
+    <navigator url="/pages/leaderboard/leaderboard" class="quick-item">📊 历史成绩</navigator>
+    <navigator url="/pages/error-words/error-words" class="quick-item">📖 错题本</navigator>
+  </view>
+
+  <!-- 切换用户 -->
+  <button class="btn-switch" bindtap="onSwitchUser">🔄 切换用户</button>
+
+  <!-- 后端地址配置（开发用） -->
+  <view class="dev-section">
+    <view class="dev-label">🔧 后端地址</view>
+    <input class="dev-input" value="{{serverUrl}}" bindinput="onServerUrlInput" placeholder="http://localhost:8000" />
+    <button class="dev-save" bindtap="onSaveServerUrl">保存</button>
+  </view>
+</view>

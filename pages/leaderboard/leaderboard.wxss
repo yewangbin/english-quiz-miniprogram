@@ -1,0 +1,71 @@
+/* 历史成绩样式 */
+.lb-container { padding: 12px; }
+
+.lb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.lb-title { font-size: 20px; font-weight: bold; }
+.lb-count { font-size: 14px; color: #888; }
+
+.stats-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.stat-card {
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.stat-card .num { font-size: 22px; font-weight: bold; color: #2e7d32; }
+.stat-card .label { font-size: 11px; color: #888; margin-top: 3px; }
+
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.filter-btn {
+  background: #e0e0e0;
+  border-radius: 15px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+.filter-btn.active { background: #2e7d32; color: white; }
+
+.empty-state {
+  text-align: center;
+  color: #aaa;
+  padding: 30px 10px;
+  font-size: 14px;
+}
+
+.history-item {
+  background: white;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.history-item:active { transform: scale(1.01); }
+.h-left { flex: 1; }
+.h-mode-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #e3f2fd;
+  color: #1565c0;
+  display: inline-block;
+}
+.h-meta { font-size: 11px; color: #999; margin-top: 2px; }
+.h-score { font-size: 16px; font-weight: bold; color: #2e7d32; }
+.h-coins { font-size: 12px; color: #f57f17; font-weight: bold; }

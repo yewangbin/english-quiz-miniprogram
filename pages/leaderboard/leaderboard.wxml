@@ -1,0 +1,49 @@
+<!-- 历史成绩页 -->
+<view class="lb-container">
+  <view class="card">
+    <view class="lb-header">
+      <view class="lb-title">📊 历史成绩</view>
+      <view class="lb-count">共 {{totalSessions}} 场</view>
+    </view>
+
+    <!-- 统计概览 -->
+    <view class="stats-row">
+      <view class="stat-card">
+        <view class="num">{{totalSessions}}</view>
+        <view class="label">总场次</view>
+      </view>
+      <view class="stat-card">
+        <view class="num">{{totalAnswers}}</view>
+        <view class="label">总答题</view>
+      </view>
+      <view class="stat-card">
+        <view class="num">{{accuracy}}%</view>
+        <view class="label">正确率</view>
+      </view>
+      <view class="stat-card">
+        <view class="num">{{todayGames}}</view>
+        <view class="label">今日</view>
+      </view>
+    </view>
+
+    <!-- 模式筛选 -->
+    <view class="filter-bar">
+      <view class="filter-btn {{filterMode === '' ? 'active' : ''}}" bindtap="setFilter" data-mode="">全部</view>
+      <view class="filter-btn {{filterMode === 'adventure' ? 'active' : ''}}" bindtap="setFilter" data-mode="adventure">🏰 闯关</view>
+      <view class="filter-btn {{filterMode === 'timed' ? 'active' : ''}}" bindtap="setFilter" data-mode="timed">⏱️ 限时</view>
+      <view class="filter-btn {{filterMode === 'flash' ? 'active' : ''}}" bindtap="setFilter" data-mode="flash">⚡ 配对</view>
+      <view class="filter-btn {{filterMode === 'review' ? 'active' : ''}}" bindtap="setFilter" data-mode="review">🔄 错题</view>
+      <view class="filter-btn {{filterMode === 'listen' ? 'active' : ''}}" bindtap="setFilter" data-mode="listen">🎧 听力</view>
+    </view>
+
+    <!-- 历史列表 -->
+    <view wx:if="{{sessions.length === 0}}" class="empty-state">还没有游戏记录 📝</view>
+    <view wx:for="{{sessions}}" wx:key="index" class="history-item" data-index="{{index}}" bindtap="toggleDetail">
+      <view class="h-left">
+        <view class="h-mode-tag">{{modeTags[item.mode] || item.mode}}</view>
+        <view class="h-meta">{{item.playedAt || '刚刚'}} · {{item.bank || ''}}</view>
+      </view>
+      <view class="h-score">{{item.score}} / {{item.total}} <text class="h-coins" wx:if="{{item.coinsEarned}}">+{{item.coinsEarned}}</text></view>
+    </view>
+  </view>
+</view>

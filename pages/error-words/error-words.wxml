@@ -1,0 +1,32 @@
+<!-- 错题本页 -->
+<view class="ew-container">
+  <view class="card">
+    <view class="ew-header">
+      <view class="ew-title">📖 错题本</view>
+      <view class="ew-count">共 {{totalWords}} 个错词</view>
+    </view>
+
+    <!-- 筛选 -->
+    <view class="ew-filter">
+      <view class="ew-filter-btn {{filterMastered === false ? 'active' : ''}}" bindtap="setFilter" data-mastered="false">❌ 未掌握</view>
+      <view class="ew-filter-btn {{filterMastered === true ? 'active' : ''}}" bindtap="setFilter" data-mastered="true">✅ 已掌握</view>
+      <view class="ew-filter-btn {{filterMastered === null ? 'active' : ''}}" bindtap="setFilter" data-mastered="">全部</view>
+    </view>
+
+    <!-- 列表 -->
+    <view wx:if="{{words.length === 0}}" class="ew-empty">🎉 没有错题，太棒了！</view>
+
+    <view wx:for="{{words}}" wx:key="index" class="ew-item">
+      <view class="ew-left">
+        <text class="ew-cn">{{item.cn}}</text>
+        <text class="ew-en">{{item.en}}</text>
+      </view>
+      <view class="ew-right">
+        <text class="ew-count-badge">❌ {{item.errorCount || 1}}次</text>
+        <button class="ew-master-btn {{item.mastered ? 'mastered' : ''}}" bindtap="toggleMastered" data-index="{{index}}">
+          {{item.mastered ? '✅ 已掌握' : '标记掌握'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

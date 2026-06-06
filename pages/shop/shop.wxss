@@ -1,0 +1,64 @@
+/* 商城样式 */
+.shop-container { padding: 12px; }
+.shop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.shop-title { font-size: 20px; font-weight: bold; }
+
+/* 分类标签 */
+.tab-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.tab-item {
+  padding: 5px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.tab-item.active {
+  background: #2e7d32;
+  color: white;
+  border-color: #2e7d32;
+}
+
+/* 商品网格 */
+.shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.shop-item {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+}
+.shop-item:active { border-color: #ffb300; }
+.shop-item.owned { border-color: #66bb6a; background: #e8f5e9; }
+.shop-item.equipped { border-color: #2e7d32; background: #c8e6c9; }
+.item-icon { font-size: 28px; }
+.item-name { font-size: 13px; font-weight: bold; margin: 4px 0; }
+.item-price { font-size: 12px; color: #f57f17; }
+.item-rarity { font-size: 10px; margin-top: 2px; }
+
+.shop-rare .item-rarity { color: #1565c0; font-weight: bold; }
+.shop-epic .item-rarity { color: #7b1fa2; font-weight: bold; }
+.shop-legendary .item-rarity { color: #f57f17; font-weight: bold; }
+.shop-rare { border-color: #90caf9 !important; }
+.shop-epic { border-color: #ce93d8 !important; }
+.shop-legendary { border-color: #ffb300 !important; background: #fff8e1 !important; }
+
+.shop-tip {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #888;
+}

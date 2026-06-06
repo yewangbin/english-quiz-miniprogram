@@ -1,0 +1,52 @@
+/* 结算页样式 */
+.result-container {
+  padding: 12px;
+}
+
+.result-area {
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+.trophy { font-size: 48px; display: block; margin-bottom: 4px; }
+.r-title { font-size: 22px; color: #333; margin-bottom: 4px; font-weight: bold; }
+.r-detail { font-size: 18px; color: #666; margin-bottom: 4px; }
+.coin-earned { font-size: 16px; font-weight: bold; color: #f57f17; margin-bottom: 4px; }
+.r-stats { font-size: 14px; color: #888; margin-bottom: 8px; }
+.r-msg { font-size: 16px; color: #555; margin-bottom: 12px; }
+
+.btn-group { display: flex; gap: 8px; }
+.btn-group button { flex: 1; }
+
+/* 错题本 */
+.error-section { margin-top: 12px; }
+.error-toggle {
+  padding: 8px;
+  border: 1px dashed #bbb;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+}
+.error-toggle:active { border-color: #e65100; color: #e65100; }
+
+.error-book {
+  margin-top: 8px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  padding: 14px;
+  display: none;
+}
+.error-book.open { display: block; }
+.error-title { font-size: 14px; font-weight: bold; margin-bottom: 6px; }
+.error-item {
+  padding: 4px 0;
+  font-size: 14px;
+  display: flex;
+  gap: 10px;
+}
+.error-cn { color: #666; }
+.error-en { font-weight: bold; color: #c62828; }

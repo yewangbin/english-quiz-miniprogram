@@ -1,0 +1,37 @@
+<!-- 商城页 -->
+<view class="shop-container">
+  <view class="card">
+    <view class="shop-header">
+      <view class="shop-title">🎁 魔法商城</view>
+      <view class="coin-display">🪙 {{coins}}</view>
+    </view>
+
+    <!-- 类别标签 -->
+    <view class="tab-bar">
+      <view class="tab-item {{tabActive === 'theme' ? 'active' : ''}}" data-tab="theme" bindtap="switchTab">🎨 主题</view>
+      <view class="tab-item {{tabActive === 'pet' ? 'active' : ''}}" data-tab="pet" bindtap="switchTab">🐾 宠物</view>
+      <view class="tab-item {{tabActive === 'title' ? 'active' : ''}}" data-tab="title" bindtap="switchTab">👑 称号</view>
+      <view class="tab-item {{tabActive === 'effect' ? 'active' : ''}}" data-tab="effect" bindtap="switchTab">✨ 特效</view>
+    </view>
+
+    <!-- 商品网格 -->
+    <view class="shop-grid">
+      <view
+        wx:for="{{displayItems}}"
+        wx:key="id"
+        class="shop-item shop-{{item.rarity}} {{item.owned ? 'owned' : ''}} {{item.equipped ? 'equipped' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onItemTap"
+      >
+        <view class="item-icon">{{item.icon}}</view>
+        <view class="item-name">{{item.name}}</view>
+        <view class="item-rarity">{{rarityMap[item.rarity] || '普通'}}</view>
+        <view class="item-price">
+          {{item.equipped ? '✅ 已装备' : item.owned ? '装备' : '🪙 ' + item.price}}
+        </view>
+      </view>
+    </view>
+
+    <view class="shop-tip" wx:if="{{msg}}">{{msg}}</view>
+  </view>
+</view>
