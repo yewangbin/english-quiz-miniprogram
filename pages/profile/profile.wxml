@@ -44,8 +44,8 @@
   <!-- 快捷入口 -->
   <view class="card">
     <view class="section-title">🔗 快捷入口</view>
-    <navigator url="/pages/shop/shop" class="quick-item">🎁 魔法商城</navigator>
-    <navigator url="/pages/leaderboard/leaderboard" class="quick-item">📊 历史成绩</navigator>
+    <navigator url="/pages/shop/shop" open-type="switchTab" class="quick-item">🎁 魔法商城</navigator>
+    <navigator url="/pages/leaderboard/leaderboard" open-type="switchTab" class="quick-item">📊 历史成绩</navigator>
     <navigator url="/pages/error-words/error-words" class="quick-item">📖 错题本</navigator>
   </view>
 

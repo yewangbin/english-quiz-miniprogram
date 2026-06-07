@@ -21,6 +21,17 @@
 .btn-group { display: flex; gap: 8px; }
 .btn-group button { flex: 1; }
 
+.btn-share {
+  padding: 10px;
+  border: 2px solid #ffb300;
+  border-radius: 12px;
+  background: #fff8e1;
+  font-size: 15px;
+  font-weight: bold;
+  color: #f57f17;
+  text-align: center;
+}
+
 /* 错题本 */
 .error-section { margin-top: 12px; }
 .error-toggle {

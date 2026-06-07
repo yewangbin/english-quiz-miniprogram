@@ -11,6 +11,7 @@
     <view class="btn-group">
       <button class="btn-primary" bindtap="onReplay">🔄 再来一次</button>
       <button class="btn-secondary" bindtap="onHome">🏠 返回主页</button>
+      <button class="btn-share" open-type="share">📤 晒成绩</button>
     </view>
   </view>
 

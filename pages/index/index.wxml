@@ -25,7 +25,7 @@
     <!-- 金币栏 -->
     <view class="coin-bar">
       <view class="coin-display">🪙 {{coins}}</view>
-      <navigator url="/pages/shop/shop" class="shop-btn">🎁 商城</navigator>
+      <navigator url="/pages/shop/shop" open-type="switchTab" class="shop-btn">🎁 商城</navigator>
     </view>
 
     <!-- 词库选择器（横向滚动） -->
@@ -76,9 +76,12 @@
 
     <!-- 快捷入口 -->
     <view class="quick-links">
-      <navigator url="/pages/leaderboard/leaderboard" class="link-btn">📊 历史成绩</navigator>
+      <navigator url="/pages/leaderboard/leaderboard" open-type="switchTab" class="link-btn">📊 历史成绩</navigator>
       <navigator url="/pages/error-words/error-words" class="link-btn">📖 错题本</navigator>
     </view>
+
+    <!-- 分享按钮 -->
+    <button class="share-btn" open-type="share">📤 分享给朋友</button>
   </view>
 </view>
 

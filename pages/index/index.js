@@ -111,5 +111,20 @@ Page({
       loginError: ''
     })
     this.loadStats()
+  },
+
+  // ─── 分享 ──────────────────────────────────────
+
+  onShareAppMessage() {
+    return {
+      title: '🌟 英语闯关游戏\n和小伙伴一起学单词吧！',
+      path: '/pages/index/index'
+    }
+  },
+
+  onShareTimeline() {
+    return {
+      title: '🌟 英语闯关游戏 - 沪教版单词大冒险'
+    }
   }
 })

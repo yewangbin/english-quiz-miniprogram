@@ -43,5 +43,15 @@ Page({
 
   toggleErrors() {
     this.setData({ showErrors: !this.data.showErrors })
+  },
+
+  // ─── 分享 ──────────────────────────────────────
+
+  onShareAppMessage() {
+    const { score, total, accuracy } = this.data
+    return {
+      title: `🏆 我答对了 ${score}/${total} 题（${accuracy}%）！来挑战吧！`,
+      path: '/pages/index/index'
+    }
   }
 })
